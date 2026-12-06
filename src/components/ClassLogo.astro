@@ -1,0 +1,6 @@
+---
+import { classLogos } from '../data/classLogos.js';
+interface Props { name: string; size?: number }
+const { name, size = 56 } = Astro.props;
+---
+<svg class="class-logo" width={size} height={size} viewBox="0 0 120 120" aria-hidden="true" set:html={classLogos[name]} />

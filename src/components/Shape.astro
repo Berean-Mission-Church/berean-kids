@@ -1,0 +1,6 @@
+---
+// One flat building block: disc, arch, quarter, quarter-br or square.
+interface Props { shape?: string; tone?: string; class?: string }
+const { shape = 'disc', tone = 'sun', class: cls = '' } = Astro.props;
+---
+<span class={`shape shape--${shape} tone--${tone} ${cls}`} aria-hidden="true"></span>

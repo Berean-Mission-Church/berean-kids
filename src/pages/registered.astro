@@ -1,0 +1,25 @@
+---
+import Base from '../layouts/Base.astro';
+import Shape from '../components/Shape.astro';
+import PreviewNotice from '../components/PreviewNotice.astro';
+import { sunday } from '../data/site.js';
+---
+<Base title="You're Registered" current="new">
+  <section class="section section--sky">
+    <div class="stack" style="max-width: 760px; margin: 0 auto; gap: 24px; align-items: flex-start">
+      <PreviewNotice>this is the page families will see after registering. The form isn't connected yet, so no registration was made.</PreviewNotice>
+      <div class="shape-row"><Shape shape="disc" tone="sun" /><Shape shape="arch" tone="blue" /><Shape shape="square" tone="navy" /></div>
+      <h1 class="page-title">You're Registered. See You Sunday!</h1>
+      <p>We sent a confirmation to [PARENT EMAIL]. [CHILD NAME] will be placed in [CLASS NAME].</p>
+      <div style="display: flex; flex-wrap: wrap; gap: 40px; margin-top: 8px">
+        <div><div class="label">Sunday School</div><div class="fact__value">{sunday.timeRange}</div></div>
+        <div><div class="label">Check-in</div><div class="fact__value">{sunday.checkIn}</div></div>
+        <div><div class="label">Location</div><div class="fact__value">{sunday.locationName}<br />{sunday.address}</div></div>
+      </div>
+      <div class="btn-row" style="margin-top: 8px">
+        <a class="btn btn--solid" href="/events">See Upcoming Events</a>
+        <a class="btn btn--outline" href="/sign-in">Set Up Parent Sign-In</a>
+      </div>
+    </div>
+  </section>
+</Base>

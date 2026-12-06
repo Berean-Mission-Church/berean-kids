@@ -1,0 +1,39 @@
+---
+import Base from '../layouts/Base.astro';
+import Squiggle from '../components/Squiggle.astro';
+import { events } from '../data/events.js';
+const tileClass = (t) => {
+  const [shape, tone] = t.split('-');
+  return `date-tile shape--${shape} tone--${tone}`;
+};
+---
+<Base title="Upcoming Events" current="events">
+  <section class="section section--inner">
+    <div class="wrap stack" style="gap: 28px">
+      <div class="stack" style="gap: 14px; align-items: flex-start">
+        <h1 class="page-title">Upcoming</h1>
+        <Squiggle />
+        <p style="max-width: 560px">Family and kids events at Berean. Sign up right here.</p>
+      </div>
+      {events.map((e) => (
+        <a class="event-row" href={e.slug ? `/events/${e.slug}` : e.signUp}>
+          <div class={tileClass(e.tile)}><span class="date-tile__month">{e.month}</span><span class="date-tile__day">{e.day}</span></div>
+          <span class="event-row__body">
+            <span class="event-row__title">{e.title}</span>
+            <span class="event-row__when">{e.when}</span>
+            <span>{e.place}</span>
+            <span>{e.summary}</span>
+          </span>
+          <span class="event-row__action">
+            <span class="btn btn--solid">Details &amp; Sign-Up</span>
+            <span style="font-size: 14px; font-weight: 400; color: var(--ink)">{e.status}</span>
+          </span>
+        </a>
+      ))}
+      <p class="meta-note">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#1C2C5E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 0 1-15.5 6.2"/><path d="M3 12A9 9 0 0 1 18.5 5.8"/><path d="M18 2v4h-4"/><path d="M6 22v-4h4"/></svg>
+        <span>Preview: these two events are copied by hand. Later this list fills itself from Planning Center, showing events tagged [BEREAN KIDS CATEGORY].</span>
+      </p>
+    </div>
+  </section>
+</Base>

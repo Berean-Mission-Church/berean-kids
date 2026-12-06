@@ -1,0 +1,19 @@
+---
+import { links } from '../data/site.js';
+interface Props { current?: 'new' | 'parents' | 'events' | null }
+const { current = null } = Astro.props;
+const items = [
+  { key: 'new', label: 'New Families', href: '/#new-families' },
+  { key: 'parents', label: 'Parents', href: '/#parents' },
+  { key: 'events', label: 'Events', href: '/events' },
+  { key: 'church', label: 'Church Home', href: links.churchHome },
+];
+---
+<header class="site-header">
+  <a class="site-header__logo" href="/"><img src="/images/berean-kids-logo.png" alt="Berean Kids home" width="64" height="64" /></a>
+  <nav class="site-nav" aria-label="Main">
+    {items.map((i) => (
+      <a href={i.href} data-nav={i.key} aria-current={current === i.key ? 'page' : undefined}>{i.label}</a>
+    ))}
+  </nav>
+</header>

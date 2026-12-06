@@ -1,0 +1,68 @@
+---
+import Base from '../layouts/Base.astro';
+import Shape from '../components/Shape.astro';
+import Squiggle from '../components/Squiggle.astro';
+import PreviewNotice from '../components/PreviewNotice.astro';
+import { links, sunday } from '../data/site.js';
+---
+<Base title="Plan a Visit" current="new">
+  <section class="section section--sky section--event-top">
+    <div class="wrap stack" style="gap: 18px; align-items: flex-start">
+      <h1 class="page-title">Plan a Visit</h1>
+      <Squiggle />
+      <p class="lead" style="max-width: 640px">What to expect on your first Sunday at Berean Kids.</p>
+      <div class="btn-row" style="margin-top: 6px">
+        <a class="btn btn--solid" href="/register">Register Your Family</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--inner">
+    <div class="wrap stack" style="gap: 28px">
+      <PreviewNotice>this page is a first draft from the core team's notes. Details in [BRACKETS] still need to be filled in.</PreviewNotice>
+
+      <div class="plan-grid">
+        <div class="panel">
+          <div class="child-head"><Shape shape="disc" tone="sun" /><h2 class="card-title">When</h2></div>
+          <div><div class="label">Check-in</div><div class="fact__value">{sunday.checkIn}</div></div>
+          <div><div class="label">Sunday School</div><div class="fact__value">{sunday.timeRange}</div></div>
+        </div>
+
+        <div class="panel">
+          <div class="child-head"><Shape shape="arch" tone="blue" /><h2 class="card-title">Where</h2></div>
+          <div><div class="label">Location</div><div class="fact__value">{sunday.locationName}<br />{sunday.address}</div></div>
+          <div><div class="label">Parking</div><div class="fact__value">[WHERE TO PARK]</div></div>
+        </div>
+
+        <div class="panel">
+          <div class="child-head"><Shape shape="square" tone="navy" /><h2 class="card-title">Check-in</h2></div>
+          <p>[WHERE CHECK-IN IS, WHAT TO LOOK FOR AND HOW IT WORKS]</p>
+          <p>Register your family once before your first Sunday so check-in is quick.</p>
+        </div>
+
+        <div class="panel">
+          <div class="child-head"><Shape shape="quarter" tone="tint" /><h2 class="card-title">How the morning goes</h2></div>
+          <p>Kindergarten through Upper Elementary start together in the cafeteria for worship.</p>
+          <p>[WHERE PRE-K CLASSES START]</p>
+          <p>Pick-up is in the classrooms.</p>
+        </div>
+
+        <div class="panel">
+          <div class="child-head"><Shape shape="disc" tone="blue" /><h2 class="card-title">Parents</h2></div>
+          <p>Sunday School is drop-off only. Parents must remain on campus.</p>
+        </div>
+
+        <div class="panel">
+          <div class="child-head"><Shape shape="arch" tone="sun" /><h2 class="card-title">Sunday service</h2></div>
+          <p>Looking for the church service for grown-ups?</p>
+          <a class="text-link" href={links.planVisit}>Service details at Berean Mission Church</a>
+        </div>
+      </div>
+
+      <div class="btn-row">
+        <a class="btn btn--solid" href="/register">Register Your Family</a>
+        <a class="btn btn--outline" href="/#new-families">Back to New Families</a>
+      </div>
+    </div>
+  </section>
+</Base>

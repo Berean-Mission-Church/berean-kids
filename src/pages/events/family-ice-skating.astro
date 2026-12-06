@@ -1,0 +1,38 @@
+---
+import Base from '../../layouts/Base.astro';
+import { events } from '../../data/events.js';
+const e = events.find((x) => x.slug === 'family-ice-skating');
+---
+<Base title={e.title} current="events">
+  <section class="section section--sky section--event-top">
+    <div class="wrap" style="display: flex; flex-wrap: wrap; gap: 40px; align-items: center">
+      <div class="date-tile date-tile--big shape--disc tone--sun"><span class="date-tile__month">{e.month}</span><span class="date-tile__day">{e.day}</span></div>
+      <div class="stack" style="flex: 1 1 420px; min-width: 0; gap: 14px; align-items: flex-start">
+        <a href="/events" style="font-size: 15px; font-weight: 700; padding: 12px 0">← All events</a>
+        <h1 class="page-title">{e.title}</h1>
+        <p>Join us at Winter Lodge in Palo Alto for ice skating, fellowship and dinner.</p>
+        <div class="btn-row" style="gap: 16px; margin-top: 6px">
+          <a class="btn btn--solid" href={e.signUp}>Sign Up</a>
+          <span class="small">Free · closes Sunday, December 13 at 9 PM</span>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section class="section section--inner">
+    <div class="wrap split">
+      <div class="split__side split__side--facts" style="flex-basis: 300px">
+        <div><div class="label">When</div><div class="fact__value">{e.whenLines[0]}<br />{e.whenLines[1]}</div></div>
+        <div><div class="label">Where</div><div class="fact__value">{e.whereLines.map((l) => (<>{l}<br /></>))}</div></div>
+        <div><div class="label">Who</div><div class="fact__value">Open to BMC members and regular BMC attendees.</div></div>
+        <div><div class="label">Questions</div><div class="fact__value">Contact Nancy Chen</div></div>
+      </div>
+      <div class="split__main" style="flex-basis: 460px">
+        <div class="stack" style="gap: 8px"><h2 class="card-title">Ice skating</h2><p>Skates are provided by Winter Lodge; the smallest size is a toddler 6. Outdoor and indoor rinks will be open, with “Little Bear” skating aids at the indoor rink to share. Bring gloves and helmets.</p></div>
+        <div class="stack" style="gap: 8px"><h2 class="card-title">Not skating?</h2><p>You're welcome to come for fellowship and dinner. Please still sign up and tell us who will be skating.</p></div>
+        <div class="stack" style="gap: 8px"><h2 class="card-title">Dinner</h2><p>Dinner and refreshments are provided. Sign up, skating or not, so we have a headcount for food.</p></div>
+        <div class="stack" style="align-items: flex-start"><h2 class="card-title">Liability waiver</h2><p>One Winter Lodge waiver per family. Fill it out ahead of time to save time at the rink; the event date is 12/19/26.</p><a class="btn btn--outline" href="https://wlfmserver2.winterlodgeonline.com/fmi/webd/WL%20DB">Open the Waiver</a></div>
+        <p class="meta-note">Sign Up opens the Church Center sign-up. Later it can open as a pop-up on this page instead.</p>
+      </div>
+    </div>
+  </section>
+</Base>
