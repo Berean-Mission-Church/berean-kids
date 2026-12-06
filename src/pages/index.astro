@@ -5,6 +5,8 @@ import ClassLogo from '../components/ClassLogo.astro';
 import Squiggle from '../components/Squiggle.astro';
 import LockIcon from '../components/LockIcon.astro';
 import { links, sunday, classes, openLinks, parentOnly } from '../data/site.js';
+import { gospelIntro, gospelSteps } from '../data/gospel.js';
+import { team } from '../data/team.js';
 ---
 <Base current="new">
   <section class="hero">
@@ -89,6 +91,48 @@ import { links, sunday, classes, openLinks, parentOnly } from '../data/site.js';
           </div>
         </div>
         <img class="arch-photo" src="/images/sunday-worship.jpg" alt="People standing in worship on a Sunday" width="380" height="480" loading="lazy" />
+      </div>
+    </section>
+
+    <section class="section gospel" aria-labelledby="gospel-title">
+      <div class="wrap gospel__head">
+        <h2 class="section-title" id="gospel-title">{gospelIntro.title}</h2>
+        <Squiggle width={170} />
+        <p class="lead">{gospelIntro.lead}</p>
+      </div>
+      <ol class="gospel__steps">
+        {gospelSteps.map((step, i) => (
+          <li class="gospel__step">
+            <span class={`gospel__block shape shape--${step.shape} tone--${step.tone}`} aria-hidden="true"><span>{i + 1}</span></span>
+            <div class="gospel__copy">
+              <h3 class="gospel__title">{step.title}</h3>
+              <p class="gospel__text">{step.text}</p>
+            </div>
+          </li>
+        ))}
+      </ol>
+    </section>
+
+    <section class="section section--sky team" aria-labelledby="team-title" style="padding-bottom: 64px">
+      <div class="wrap">
+        <h2 class="section-title" id="team-title">Our Team</h2>
+        <p class="team__lead">[ONE LINE ABOUT WHO TEACHES AND CARES FOR YOUR CHILD]</p>
+        {team.map((g) => (
+          <div class="team__group">
+            <div class="label">{g.group}</div>
+            <div class="team__people">
+              {g.people.map((p) => (
+                <div class="person">
+                  <span class="person__photo" aria-hidden="true">{p.initials}</span>
+                  <div class="person__copy">
+                    <div class="person__name">{p.name}</div>
+                    <div class="person__role">{p.role}</div>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+        ))}
       </div>
       <div class="switch-line">
         <a class="text-link" href="#parents" data-show="parents">Already a Berean Kids parent? Go to Parents</a>

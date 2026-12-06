@@ -323,3 +323,48 @@ h1, h2, h3 { font-weight: 800; line-height: 1.1; }
 }
 
 .class-logo { display: block; flex: none; }
+
+/* The Gospel for Kids: a path of building blocks, one per step. */
+.gospel__head { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 18px; margin-bottom: 48px; }
+.gospel__head .lead { max-width: 640px; }
+.gospel__steps {
+  list-style: none; margin: 0 auto; padding: 0; max-width: var(--content);
+  display: flex; flex-wrap: wrap; gap: 28px 16px; position: relative;
+}
+.gospel__steps::before {
+  content: ""; position: absolute; left: 8%; right: 8%; top: 44px;
+  border-top: 4px dashed var(--line); z-index: 0;
+}
+.gospel__step { flex: 1 1 160px; min-width: 0; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 12px; position: relative; z-index: 1; }
+.gospel__block { width: 88px; height: 88px; display: flex; align-items: center; justify-content: center; }
+.gospel__block.shape--square { border-radius: 28px; }
+.gospel__block span { font-size: 28px; font-weight: 800; color: var(--navy); }
+.gospel__block.tone--navy span { color: var(--white); }
+.gospel__title { font-size: 19px; font-weight: 800; line-height: 1.25; margin: 4px 0 0; }
+.gospel__text { font-size: 16px; margin: 6px 0 0; }
+.gospel__copy { display: flex; flex-direction: column; }
+
+/* Our Team */
+.team__lead { margin: 12px 0 40px; max-width: 640px; }
+.team__group { margin-bottom: 36px; }
+.team__people { display: flex; flex-wrap: wrap; gap: 16px; margin-top: 14px; }
+.person {
+  flex: 0 1 220px; min-width: 0; background: var(--white); border-radius: var(--radius-card);
+  padding: 24px; display: flex; flex-direction: column; gap: 6px;
+}
+.person__photo {
+  width: 72px; height: 88px; border-radius: 999px 999px 0 0; background: var(--photo-ground);
+  display: flex; align-items: center; justify-content: center; margin-bottom: 10px;
+  font-size: 22px; font-weight: 800; color: var(--navy);
+}
+.person__name { font-size: 19px; font-weight: 800; line-height: 1.25; }
+.person__role { font-size: 16px; color: var(--muted); margin-top: 4px; }
+
+@media (max-width: 640px) {
+  .gospel__steps { flex-direction: column; gap: 32px; }
+  .gospel__steps::before { left: 44px; right: auto; top: 20px; bottom: 20px; border-top: 0; border-left: 4px dashed var(--line); }
+  .gospel__step { flex-direction: row; align-items: center; text-align: left; gap: 20px; }
+  .gospel__copy { flex: 1 1 0; min-width: 0; }
+  .person { flex: 1 1 100%; flex-direction: row; align-items: center; gap: 16px; }
+  .person__photo { margin-bottom: 0; flex: none; }
+}
